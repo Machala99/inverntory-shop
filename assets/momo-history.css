@@ -1,0 +1,96 @@
+/* ==========================================================================
+   momo-history.css — Screen 7: History (read-only audit feed)
+   ========================================================================== */
+
+.history-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--momo-line);
+  border-radius: var(--momo-radius-lg);
+  background: var(--momo-surface);
+  box-shadow: var(--momo-shadow);
+}
+
+.history-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--momo-line);
+  border-radius: 11px;
+  background: var(--momo-surface-3);
+}
+
+.history-seg button {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--momo-muted);
+  background: transparent;
+}
+
+.history-seg button[aria-pressed="true"] {
+  color: var(--momo-primary);
+  background: var(--momo-primary-soft);
+}
+
+.history-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--momo-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.history-details {
+  display: block;
+  min-width: 0;
+  font-size: 12.8px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.history-owner {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--momo-faint);
+}
+
+.history-deleted {
+  margin-left: 6px;
+  vertical-align: 1px;
+}
+
+.momo-table tbody tr.is-clickable {
+  cursor: pointer;
+}
+
+.momo-table tbody tr.is-clickable:hover {
+  background: var(--momo-primary-soft);
+}
+
+.momo-table tbody tr.is-blocked {
+  cursor: default;
+}
+
+.history-more {
+  display: flex;
+  justify-content: center;
+  padding: 14px 0 4px;
+}
+
+@media (max-width: 720px) {
+  .history-count {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .history-details {
+    text-align: right;
+    max-width: 60%;
+  }
+}

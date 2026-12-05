@@ -1,0 +1,331 @@
+/* ==========================================================================
+   momo-products.css — Products page: summary chips, filter toolbar, list
+   ========================================================================== */
+
+.momo-hero--slim {
+  padding: 22px 24px;
+}
+
+.momo-hero--slim h2 {
+  font-size: clamp(21px, 2.2vw, 26px);
+}
+
+/* ----------------------------------------------------------- summary chips */
+.momo-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.momo-summary .momo-chip {
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--momo-muted);
+  background: var(--momo-surface);
+  border: 1px solid var(--momo-line);
+}
+
+.momo-summary .momo-chip b {
+  font-weight: 800;
+  color: var(--momo-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- toolbar */
+.momo-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--momo-line);
+  border-radius: var(--momo-radius-lg);
+  background: var(--momo-surface);
+  box-shadow: var(--momo-shadow);
+}
+
+.momo-toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.momo-toolbar-row--end {
+  justify-content: space-between;
+}
+
+.momo-chips {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.momo-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.momo-filter {
+  flex: none;
+  padding: 7px 12px;
+  border: 1px solid var(--momo-line-strong);
+  border-radius: 999px;
+  background: var(--momo-surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--momo-muted);
+  white-space: nowrap;
+  transition: color 0.15s var(--momo-ease), border-color 0.15s var(--momo-ease);
+}
+
+.momo-filter:hover {
+  color: var(--momo-ink);
+  border-color: var(--momo-muted);
+}
+
+.momo-filter[aria-pressed="true"] {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--momo-primary), var(--momo-primary-2));
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.26);
+}
+
+.momo-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--momo-line);
+  border-radius: 11px;
+  background: var(--momo-surface-3);
+}
+
+.momo-seg button {
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--momo-muted);
+  background: transparent;
+  white-space: nowrap;
+}
+
+.momo-seg button:hover {
+  color: var(--momo-ink);
+}
+
+.momo-seg button[aria-pressed="true"] {
+  color: var(--momo-primary);
+  background: var(--momo-primary-soft);
+}
+
+.momo-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.momo-count {
+  font-size: 12px;
+  color: var(--momo-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.momo-sort {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--momo-faint);
+  white-space: nowrap;
+}
+
+.momo-sort select {
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--momo-line-strong);
+  border-radius: 9px;
+  background: var(--momo-surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--momo-ink);
+}
+
+.momo-toolbar-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 260px;
+  max-width: 380px;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--momo-line-strong);
+  border-radius: 10px;
+  background: var(--momo-surface-2);
+  color: var(--momo-muted);
+}
+
+.momo-toolbar-search svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.momo-toolbar-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  color: var(--momo-ink);
+  outline: none;
+}
+
+/* ------------------------------------------------------------------- list */
+.momo-table--products td {
+  padding: 10px 12px;
+}
+
+.momo-table--products .momo-cell-main {
+  min-width: 210px;
+}
+
+.momo-price {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.momo-price small {
+  display: block;
+  font-size: 10px;
+  color: var(--momo-faint);
+}
+
+.momo-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.momo-stock b {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.momo-stock small {
+  font-size: 10px;
+  color: var(--momo-faint);
+}
+
+.momo-product-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.momo-product-link:hover {
+  color: var(--momo-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.momo-row-action {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* --------------------------------------------------------------- responsive */
+@media (max-width: 1080px) {
+  .momo-toolbar-right {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 720px) {
+  .momo-hero--slim {
+    padding: 18px 16px;
+  }
+
+  .momo-chips {
+    mask-image: linear-gradient(to right, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 92%, transparent);
+  }
+
+  .momo-toolbar {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .momo-toolbar-search {
+    max-width: none;
+    order: -1;
+    width: 100%;
+  }
+
+  .momo-toolbar-row--end {
+    gap: 8px;
+  }
+
+  .momo-seg {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .momo-seg button {
+    flex: 1;
+    padding: 7px 6px;
+  }
+
+  .momo-toolbar-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .momo-sort {
+    margin-left: auto;
+  }
+
+  .momo-table--products tr {
+    padding: 12px 15px;
+  }
+
+  .momo-table--products td.momo-cell-main {
+    min-width: 0;
+    padding-bottom: 8px;
+  }
+
+  .momo-table--products td.momo-cell-main::before {
+    display: none;
+  }
+
+  .momo-row-action {
+    padding-top: 8px;
+  }
+
+  .momo-row-action .momo-btn {
+    width: 100%;
+  }
+
+  .momo-summary .momo-chip {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 420px) {
+  .momo-toolbar-right {
+    flex-wrap: wrap;
+  }
+
+  .momo-count {
+    width: 100%;
+  }
+}

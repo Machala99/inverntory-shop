@@ -1,0 +1,255 @@
+/* ==========================================================================
+   momo-theme.css — Momo Inventory · design tokens, light + dark
+   Palette and proportions follow the "Inventory Manager Pro" reference.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* --- surfaces ------------------------------------------------------- */
+  --momo-bg: #f5f3fc;
+  --momo-bg-deep: #ece9fa;
+  --momo-surface: #ffffff;
+  --momo-surface-2: #fbfaff;
+  --momo-surface-3: #f4f2fd;
+  --momo-line: #e7e3f5;
+  --momo-line-strong: #d8d3ee;
+
+  /* --- text ----------------------------------------------------------- */
+  --momo-ink: #15132b;
+  --momo-ink-2: #3b3760;
+  --momo-muted: #6d6a8a;
+  --momo-faint: #928fae;
+
+  /* --- brand ---------------------------------------------------------- */
+  --momo-primary: #4f46e5;
+  --momo-primary-2: #7c5cff;
+  --momo-primary-soft: #eef0ff;
+  --momo-primary-ring: rgba(79, 70, 229, 0.28);
+
+  /* --- status --------------------------------------------------------- */
+  --momo-green: #0f9d58;
+  --momo-green-soft: #e8f8ef;
+  --momo-amber: #c47a00;
+  --momo-amber-soft: #fdf3e2;
+  --momo-red: #d92d20;
+  --momo-red-soft: #fdeceb;
+  --momo-blue: #0b7fc4;
+  --momo-blue-soft: #e7f4fd;
+
+  /* --- sidebar -------------------------------------------------------- */
+  --momo-side: #0e1224;
+  --momo-side-2: #161b33;
+  --momo-side-ink: #e9e8f6;
+  --momo-side-muted: #8d8aa8;
+  --momo-side-line: rgba(255, 255, 255, 0.08);
+  --momo-side-hover: rgba(255, 255, 255, 0.06);
+
+  /* --- chart ---------------------------------------------------------- */
+  --momo-bar-from: #6d63ff;
+  --momo-bar-to: #a78bfa;
+  --momo-grid: rgba(109, 99, 255, 0.14);
+
+  /* --- geometry ------------------------------------------------------- */
+  --momo-radius-sm: 10px;
+  --momo-radius: 14px;
+  --momo-radius-lg: 18px;
+  --momo-radius-xl: 22px;
+  --momo-shadow: 0 1px 2px rgba(21, 19, 43, 0.04), 0 10px 28px rgba(21, 19, 43, 0.06);
+  --momo-shadow-lg: 0 18px 50px rgba(21, 19, 43, 0.14);
+  --momo-side-w: 262px;
+  --momo-top-h: 68px;
+  --momo-max: 1280px;
+  --momo-ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+
+  /* --- type ----------------------------------------------------------- */
+  --momo-font: "Segoe UI Variable Text", "Inter", "Segoe UI", system-ui,
+    -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --momo-mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+/* ==========================================================================
+   DARK THEME — same structure, new values. Nothing else changes.
+   ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --momo-bg: #08080f;
+  --momo-bg-deep: #0c0c18;
+  --momo-surface: #12121f;
+  --momo-surface-2: #171728;
+  --momo-surface-3: #1d1d33;
+  --momo-line: #262643;
+  --momo-line-strong: #33335a;
+
+  --momo-ink: #f3f2fb;
+  --momo-ink-2: #d9d7ec;
+  --momo-muted: #a09dbe;
+  --momo-faint: #7f7c9e;
+
+  --momo-primary: #7b74ff;
+  --momo-primary-2: #a78bfa;
+  --momo-primary-soft: rgba(123, 116, 255, 0.14);
+  --momo-primary-ring: rgba(167, 139, 250, 0.42);
+
+  --momo-green: #39d98a;
+  --momo-green-soft: rgba(57, 217, 138, 0.12);
+  --momo-amber: #f0b429;
+  --momo-amber-soft: rgba(240, 180, 41, 0.13);
+  --momo-red: #ff6b62;
+  --momo-red-soft: rgba(255, 107, 98, 0.13);
+  --momo-blue: #4cc3ff;
+  --momo-blue-soft: rgba(76, 195, 255, 0.12);
+
+  --momo-side: #0a0a14;
+  --momo-side-2: #10101d;
+  --momo-side-ink: #ecebf7;
+  --momo-side-muted: #8b88a6;
+  --momo-side-line: rgba(255, 255, 255, 0.06);
+  --momo-side-hover: rgba(255, 255, 255, 0.05);
+
+  --momo-bar-from: #7b74ff;
+  --momo-bar-to: #c4a7ff;
+  --momo-grid: rgba(167, 139, 250, 0.16);
+
+  --momo-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 34px rgba(0, 0, 0, 0.45);
+  --momo-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body.momo-body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--momo-font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--momo-ink);
+  background-color: var(--momo-bg);
+  background-image: radial-gradient(900px 420px at 78% -8%, var(--momo-bg-deep), transparent 70%),
+    radial-gradient(700px 380px at 8% 0%, var(--momo-primary-soft), transparent 65%);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme="dark"] body.momo-body {
+  background-image: radial-gradient(900px 460px at 80% -10%, #16122c, transparent 70%),
+    radial-gradient(720px 400px at 4% 0%, #12102a, transparent 65%);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+svg {
+  display: block;
+}
+
+::selection {
+  background: var(--momo-primary);
+  color: #fff;
+}
+
+/* Visible, consistent keyboard focus */
+.momo-body :focus-visible {
+  outline: 2px solid var(--momo-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Screen-reader only */
+.momo-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link */
+.momo-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--momo-primary);
+  color: #fff;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--momo-ease);
+}
+
+.momo-skip:focus-visible {
+  transform: translateY(0);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--momo-line-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--momo-line-strong);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

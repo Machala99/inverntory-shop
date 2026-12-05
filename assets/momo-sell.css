@@ -1,0 +1,266 @@
+/* ==========================================================================
+   momo-sell.css — Screen 3: Sell (header, product grid, quantity prompt)
+   ========================================================================== */
+
+.sell-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid var(--momo-line);
+  border-radius: var(--momo-radius-lg);
+  background: linear-gradient(120deg, var(--momo-surface) 45%, var(--momo-primary-soft));
+  box-shadow: var(--momo-shadow);
+}
+
+.sell-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--momo-muted);
+}
+
+.sell-today-value {
+  margin: 4px 0 2px;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sell-meta {
+  font-size: 11.5px;
+  color: var(--momo-muted);
+}
+
+.sell-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.sell-hours {
+  font-size: 11px;
+  color: var(--momo-faint);
+}
+
+.sell-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--momo-red);
+  border-radius: var(--momo-radius);
+  background: var(--momo-red-soft);
+  color: var(--momo-ink);
+}
+
+.sell-banner svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--momo-red);
+  margin-top: 1px;
+}
+
+.sell-banner b {
+  display: block;
+  font-size: 13px;
+}
+
+.sell-banner p {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--momo-muted);
+}
+
+.sell-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sell-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 260px;
+  max-width: 420px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--momo-line-strong);
+  border-radius: 11px;
+  background: var(--momo-surface-2);
+  color: var(--momo-muted);
+}
+
+.sell-search svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
+.sell-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--momo-ink);
+  outline: none;
+}
+
+.sell-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--momo-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sell-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+  gap: 12px;
+}
+
+.sell-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--momo-line);
+  border-radius: var(--momo-radius);
+  background: var(--momo-surface);
+  box-shadow: var(--momo-shadow);
+  text-align: left;
+  transition: border-color 0.15s var(--momo-ease), transform 0.15s var(--momo-ease);
+}
+
+.sell-card:hover:not([disabled]) {
+  border-color: var(--momo-primary);
+  transform: translateY(-1px);
+}
+
+.sell-card[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sell-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sell-card-top .momo-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  flex: none;
+}
+
+.sell-card-name {
+  display: block;
+  font-size: 13.2px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.sell-card-sku {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--momo-faint);
+}
+
+.sell-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.sell-card-price {
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.sell-card-qty {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--momo-green);
+  background: var(--momo-green-soft);
+  white-space: nowrap;
+}
+
+.sell-card-qty.is-low {
+  color: var(--momo-amber);
+  background: var(--momo-amber-soft);
+}
+
+.sell-card-qty.is-out {
+  color: var(--momo-red);
+  background: var(--momo-red-soft);
+}
+
+/* ------------------------------------------------------------------- modal */
+.sell-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--momo-surface-2);
+  border: 1px solid var(--momo-line);
+}
+
+.sell-summary span {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--momo-muted);
+}
+
+.sell-summary b {
+  font-size: 19px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.sell-stock-note {
+  font-size: 11.5px;
+  color: var(--momo-faint);
+}
+
+@media (max-width: 560px) {
+  .sell-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sell-head {
+    padding: 16px 16px 18px;
+  }
+
+  .sell-search {
+    max-width: none;
+  }
+
+  .sell-count {
+    width: 100%;
+    margin-left: 0;
+  }
+}

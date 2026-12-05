@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Momo Inventory — owner dashboard: today's sales and profit, shop status, low stock." />
+<title>Dashboard · Momo Inventory</title>
+<script>
+  (function () {
+    try {
+      var saved = window.localStorage.getItem('momo.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme',
+        saved === 'dark' || saved === 'light' ? saved : (dark ? 'dark' : 'light'));
+    } catch (error) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
+<link rel="stylesheet" href="assets/momo-theme.css" />
+<link rel="stylesheet" href="assets/momo-layout.css" />
+<link rel="stylesheet" href="assets/momo-components.css" />
+<link rel="stylesheet" href="assets/momo-dashboard.css" />
+</head>
+<body class="momo-body">
+<a class="momo-skip" href="#momo-main" data-i18n="a11y.skip">Skip to main content</a>
+
+<div class="momo-shell">
+  <div id="momo-sidebar-host"></div>
+  <div class="momo-overlay" id="momo-overlay" aria-hidden="true"></div>
+
+  <div class="momo-main">
+    <div id="momo-topbar-host"></div>
+
+    <main class="momo-page" id="momo-main">
+      <section class="momo-hero">
+        <div>
+          <span class="momo-eyebrow">
+            <span data-icon="dashboard" aria-hidden="true"></span>
+            <span data-i18n="dash.eyebrow">Owner dashboard</span>
+          </span>
+          <h2 data-i18n="dash.title">Today at the shop</h2>
+          <p data-i18n="dash.subtitle">Sales, shop status and low stock for today (00:00–23:59 WAT).</p>
+        </div>
+        <div class="momo-hero-actions">
+          <button type="button" class="momo-btn momo-btn--primary" data-page="sell">
+            <span data-icon="cart" aria-hidden="true"></span>
+            <span data-i18n="dash.sell">Sell products</span>
+          </button>
+          <button type="button" class="momo-btn momo-btn--ghost" data-add-product>
+            <span data-icon="plus" aria-hidden="true"></span>
+            <span data-i18n="dash.addProduct">Add product</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="momo-stats" id="momo-stats" aria-label="Today" data-i18n-aria="a11y.summary"></section>
+
+      <section class="momo-panels">
+        <article class="momo-card">
+          <div class="momo-card-head">
+            <div>
+              <h3 data-i18n="dash.lowTitle">Low stock</h3>
+              <p data-i18n="dash.lowSubtitle">Active products at 5 units or fewer</p>
+            </div>
+            <a class="momo-link" href="momo-products.html">
+              <span data-i18n="dash.products">Products list</span>
+              <span data-icon="arrowRight" aria-hidden="true"></span>
+            </a>
+          </div>
+          <div class="momo-card-body">
+            <div class="momo-attention" id="momo-lowstock"></div>
+          </div>
+        </article>
+
+        <article class="momo-card">
+          <div class="momo-card-head">
+            <div>
+              <h3 data-i18n="shop.title">Shop status</h3>
+              <p data-i18n="shop.subtitle">Manual override for today only</p>
+            </div>
+          </div>
+          <div class="momo-card-body" id="momo-shop"></div>
+        </article>
+      </section>
+
+      <section class="momo-card">
+        <div class="momo-card-head">
+          <div>
+            <h3 data-i18n="dash.actionsTitle">Quick actions</h3>
+            <p data-i18n="dash.actionsSubtitle">The eight screens, one tap away</p>
+          </div>
+        </div>
+        <div class="momo-card-body">
+          <div class="momo-actions" id="momo-actions"></div>
+        </div>
+      </section>
+
+      <footer class="momo-footer">
+        <span data-i18n="footer.offline">Offline HTML · Digital download · Works on desktop &amp; mobile</span>
+        <b data-i18n="footer.store">Momo Stores · Buea, Cameroon</b>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<div id="momo-bottomnav-host"></div>
+<div class="momo-toasts" id="momo-toasts" aria-live="polite"></div>
+
+<noscript>
+  <p style="padding:16px;font-family:system-ui">Momo Inventory needs JavaScript for the dashboard.</p>
+</noscript>
+
+<script src="assets/momo-en.js"></script>
+<script src="assets/momo-fr.js"></script>
+<script src="assets/momo-i18n.js"></script>
+<script src="assets/momo-data.js"></script>
+<script src="assets/momo-shell.js"></script>
+<script src="assets/momo-app.js"></script>
+</body>
+</html>

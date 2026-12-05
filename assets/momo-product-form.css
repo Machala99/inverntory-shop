@@ -1,0 +1,236 @@
+/* ==========================================================================
+   momo-product-form.css — Add / Edit product: form layout + live preview
+   ========================================================================== */
+
+.momo-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.momo-form-card {
+  overflow: visible;
+}
+
+.momo-form-section {
+  padding: 0 20px 4px;
+}
+
+.momo-form-section + .momo-form-section {
+  margin-top: 6px;
+}
+
+.momo-form-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0 12px;
+  margin-bottom: 2px;
+  border-top: 1px solid var(--momo-line);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--momo-muted);
+}
+
+.momo-form-section-head:first-child {
+  border-top: 0;
+}
+
+.momo-form-section-head svg {
+  width: 15px;
+  height: 15px;
+  color: var(--momo-primary);
+}
+
+.momo-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  padding-bottom: 14px;
+}
+
+.momo-form-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.momo-field-hint {
+  font-size: 10.5px;
+  color: var(--momo-faint);
+}
+
+.momo-input.is-invalid,
+.momo-select.is-invalid {
+  border-color: var(--momo-red);
+  box-shadow: 0 0 0 3px var(--momo-red-soft);
+}
+
+.momo-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--momo-line);
+  background: var(--momo-surface-2);
+  border-radius: 0 0 var(--momo-radius-lg) var(--momo-radius-lg);
+}
+
+/* ----------------------------------------------------------------- preview */
+.momo-preview-card {
+  position: sticky;
+  top: calc(var(--momo-top-h) + 18px);
+}
+
+.momo-preview {
+  padding: 18px 20px 20px;
+}
+
+.momo-preview-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.momo-preview-top .momo-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+.momo-preview-name {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.momo-preview-sku {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--momo-mono);
+  font-size: 11px;
+  color: var(--momo-faint);
+  overflow-wrap: anywhere;
+}
+
+.momo-preview-price {
+  margin: 16px 0 4px;
+  font-size: clamp(22px, 2.2vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.momo-preview-price small {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--momo-faint);
+}
+
+.momo-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.momo-preview-rows {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--momo-line-strong);
+  display: grid;
+  gap: 8px;
+}
+
+.momo-preview-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--momo-muted);
+}
+
+.momo-preview-row b {
+  font-size: 12.5px;
+  color: var(--momo-ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.momo-preview-row b.is-negative {
+  color: var(--momo-red);
+}
+
+.momo-preview-note {
+  margin-top: 14px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--momo-faint);
+}
+
+/* ------------------------------------------------------------------- merge */
+.momo-merge-sum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--momo-line);
+  border-radius: 12px;
+  background: var(--momo-surface-2);
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.momo-merge-sum span {
+  color: var(--momo-muted);
+  font-size: 15px;
+}
+
+.momo-merge-sum b {
+  color: var(--momo-primary);
+}
+
+/* -------------------------------------------------------------- responsive */
+@media (max-width: 1080px) {
+  .momo-form-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .momo-preview-card {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .momo-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .momo-form-section {
+    padding: 0 15px 2px;
+  }
+
+  .momo-form-actions {
+    padding: 14px 15px;
+  }
+
+  .momo-form-actions .momo-btn {
+    flex: 1;
+  }
+
+  .momo-preview {
+    padding: 15px;
+  }
+}
